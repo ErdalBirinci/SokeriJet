@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SokeriJet — Time Zone Basal Insulin Planner</title>
+    <meta
+      name="description"
+      content="SokeriJet turns a route, a flight time and your usual basal insulin hour into an hour-by-hour ladder for before departure, in flight and after landing — plus a supply checklist sized to the trip."
+    />
+    <meta name="theme-color" content="#f7f4ee" />
+    <link rel="canonical" href="https://erdalbirinci.github.io/SokeriJet/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:site_name" content="SokeriJet" />
+    <meta property="og:url" content="https://erdalbirinci.github.io/SokeriJet/" />
+    <meta property="og:title" content="SokeriJet — Time Zone Basal Insulin Planner" />
+    <meta
+      property="og:description"
+      content="Cross time zones without stacking your doses. A deterministic, browser-only basal insulin ladder with a trip-length supply checklist."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://erdalbirinci.github.io/SokeriJet/assets/img/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SokeriJet: an hour-by-hour basal insulin ladder for a flight from Istanbul to New York." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SokeriJet — Time Zone Basal Insulin Planner" />
+    <meta name="twitter:description" content="A deterministic, browser-only basal insulin ladder for crossing time zones, with a trip-length supply checklist." />
+    <meta name="twitter:image" content="https://erdalbirinci.github.io/SokeriJet/assets/img/og.png" />
+    <meta name="twitter:image:alt" content="SokeriJet: an hour-by-hour basal insulin ladder for a flight from Istanbul to New York." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/landing.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2317140f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f7f4ee' stroke-width='1.4' opacity='.4'/%3E%3Ccircle cx='21' cy='11' r='3' fill='%23f7f4ee'/%3E%3C/svg%3E" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "SokeriJet",
+        "url": "https://erdalbirinci.github.io/SokeriJet/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Any modern browser",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "description": "A deterministic time-zone planner for once-daily basal insulin, with an hour-by-hour ladder and a trip-length supply checklist.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "IANA offsets evaluated at the flight date",
+          "Bounded daily dose-shift ladder",
+          "Overlap and gap windows",
+          "Supply checklist with printed formulas",
+          "Calendar export and print",
+          "Runs offline, no account"
+        ]
+      }
+    </script>
+  </head>
+  <body class="landing">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <div class="wrap nav__inner">
+        <a class="brand" href="index.html" aria-label="SokeriJet home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".38" />
+              <path d="M3.1 13.8c4.8 3.6 12.4 3 17.2-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="16.4" cy="8.2" r="2.5" fill="currentColor" />
+            </svg>
+          </span>
+          SokeriJet
+        </a>
+        <nav class="nav__links" aria-label="Sections">
+          <a href="#how">How it works</a>
+          <a href="#inside">What is inside</a>
+          <a href="#supplies">Supplies</a>
+          <a href="#safety">Safety</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="btn btn--primary btn--sm" href="planner.html">Open the planner</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============================================================ hero -->
+      <section class="hero">
+        <div class="wrap hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow">Time-zone basal planner</p>
+            <h1 class="hero__title">Your basal dose doesn’t know you <em>flew</em>.</h1>
+            <p class="hero__lede">
+              SokeriJet turns a route, a flight duration and the hour you normally inject into an hour-by-hour basal
+              ladder: the days before departure, every hour in the air, and the mornings after you land. Then it sizes
+              the sensors, needles and hypo supplies the trip actually needs.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="planner.html">Build my flight plan <span class="btn__arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn--ghost" href="#how">See how it calculates</a>
+            </div>
+            <p class="hero__meta">
+              <span>Free, no account</span>
+              <span>Your plan stays in this browser</span>
+              <span>Print or export to calendar</span>
+            </p>
+          </div>
+
+          <div class="hero__art">
+            <div class="mock">
+              <div class="mock__head">
+                <div class="mock__headrow">
+                  <p class="mock__route">Istanbul → New York</p>
+                  <span class="mock__tag">Sample plan</span>
+                </div>
+                <p class="mock__meta">22:00 basal · 11 h 15 m flight</p>
+              </div>
+
+              <div class="ribbon-demo" aria-hidden="true">
+                <span class="is-sleep"></span><span class="is-sleep"></span><span class="is-sleep"></span><span class="is-sleep"></span><span class="is-sleep"></span><span class="is-sleep"></span><span class="is-sleep"></span>
+                <span></span><span></span><span></span><span></span><span class="is-flight"></span><span class="is-flight"></span><span class="is-flight"></span>
+                <span class="is-flight"></span><span class="is-flight"></span><span class="is-flight"></span><span class="is-flight"></span><span class="is-flight"></span><span class="is-flight"></span><span class="is-flight"></span>
+                <span class="is-gap"></span><span class="is-dose"></span><span class="is-sleep"></span>
+              </div>
+              <div class="mock__axis" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+
+              <ul class="mock__rows">
+                <li class="mock__row">
+                  <span class="mock__day">Mon 9 Mar</span>
+                  <span class="mock__time">22:00 <small>15:00 NY</small></span>
+                  <span class="mock__delta">anchor</span>
+                </li>
+                <li class="mock__row">
+                  <span class="mock__day">Tue 10 Mar</span>
+                  <span class="mock__time">23:00 <small>16:00 NY</small></span>
+                  <span class="mock__delta is-gap">+25 h</span>
+                </li>
+                <li class="mock__row">
+                  <span class="mock__day">Wed 11 Mar</span>
+                  <span class="mock__time">00:00 <small>17:00 NY</small></span>
+                  <span class="mock__delta is-gap">+25 h</span>
+                </li>
+                <li class="mock__row">
+                  <span class="mock__day">Thu 12 Mar</span>
+                  <span class="mock__time">01:00 <small>18:00 NY</small></span>
+                  <span class="mock__delta is-gap">+25 h</span>
+                </li>
+              </ul>
+
+              <p class="mock__foot"><strong>7 steps × 60 min</strong> → settles at 22:00 local in New York</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================== strip -->
+      <section class="strip" aria-label="Product facts">
+        <div class="wrap">
+          <div class="strip__inner">
+            <div class="strip__item"><strong>201</strong><span>Cities on six continents</span></div>
+            <div class="strip__item"><strong>IANA</strong><span>Offsets read at your flight date</span></div>
+            <div class="strip__item"><strong>24 h</strong><span>Grid for every day of the ladder</span></div>
+            <div class="strip__item"><strong>0</strong><span>Accounts, uploads, analytics</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= problem -->
+      <section class="section" id="problem">
+        <div class="wrap">
+          <header class="section__head">
+            <div>
+              <p class="eyebrow">The 22:00 problem</p>
+              <h2>A seven-hour flight doesn’t move your dose. It moves the clock under it.</h2>
+            </div>
+            <p>
+              A once-daily basal insulin is a habit tied to a wall clock. Shanghai to London is not a dose change — it is
+              a 24-hour schedule quietly compressed or stretched around a 12-hour flight.
+            </p>
+          </header>
+
+          <div class="problem-grid">
+            <article class="problem">
+              <span class="problem__num">01 — Eastbound</span>
+              <h3>The day gets shorter, then two doses overlap.</h3>
+              <p>
+                Fly east and each local day is under 24 hours. Keep injecting at the same clock time and the next dose
+                arrives early — the tail of yesterday’s insulin is still working when today’s starts.
+              </p>
+              <p class="problem__stat"><b>−60 min</b> of overlap per ladder day</p>
+            </article>
+            <article class="problem">
+              <span class="problem__num">02 — Westbound</span>
+              <h3>The day stretches, and a hole opens at the end.</h3>
+              <p>
+                Fly west and local time falls behind the body. Leave the schedule alone and the interval drifts towards
+                25 hours: an hour at the end of every dose with less basal coverage than you are used to.
+              </p>
+              <p class="problem__stat"><b>+60 min</b> of uncovered time per ladder day</p>
+            </article>
+            <article class="problem">
+              <span class="problem__num">03 — Supplies</span>
+              <h3>The pharmacy in the terminal is closed.</h3>
+              <p>
+                A ten-day sensor does not cover a twelve-day trip, four injections a day is not three, and a hypo kit is
+                measured in events, not in days. Supplies are arithmetic, not memory.
+              </p>
+              <p class="problem__stat"><b>12 days</b> → 3 sensors, 58 needles, 2 rescue kits</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================= how -->
+      <section class="section section--paper" id="how">
+        <div class="wrap">
+          <header class="section__head">
+            <div>
+              <p class="eyebrow">How it works</p>
+              <h2>Four inputs. One deterministic schedule.</h2>
+            </div>
+            <p>
+              The same route always produces the same plan. No machine learning, no hidden preferences, no server: just
+              clock arithmetic you can read line by line.
+            </p>
+          </header>
+
+          <div class="steps">
+            <article class="step">
+              <span class="step__num">01</span>
+              <h3>Two cities</h3>
+              <p>
+                Every offset is read from the browser’s IANA database at the exact date of your flight, so daylight
+                saving and half-hour zones come out right rather than approximated.
+              </p>
+            </article>
+            <article class="step">
+              <span class="step__num">02</span>
+              <h3>One flight</h3>
+              <p>
+                Departure time and duration place you in the air. Your usual basal hour anchors the ladder to the last
+                dose you actually took at home.
+              </p>
+            </article>
+            <article class="step">
+              <span class="step__num">03</span>
+              <h3>A bounded ladder</h3>
+              <p>
+                The whole clock shift is split across whole days at a step you choose — 30 to 120 minutes — never one
+                giant jump on landing day.
+              </p>
+            </article>
+            <article class="step">
+              <span class="step__num">04</span>
+              <h3>The supplies</h3>
+              <p>
+                Sensor wear, injections per day and hypo treatments are multiplied out from the real trip length, with
+                every formula printed next to the number.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================== inside -->
+      <section class="section" id="inside">
+        <div class="wrap">
+          <header class="section__head">
+            <div>
+              <p class="eyebrow">What is inside</p>
+              <h2>Built for the twelve hours nobody plans for.</h2>
+            </div>
+            <p>
+              Most travel advice stops at “adjust gradually”. SokeriJet shows the gradual part: which dose moves, by how
+              much, at which clock, and which hour of the day needs watching.
+            </p>
+          </header>
+
+          <div class="features">
+            <article class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="8.4" />
+                  <path d="M12 3.6v3M12 17.4v3M3.6 12h3M17.4 12h3" stroke-linecap="round" />
+                  <path d="M12 12l3.2-2.4" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Offsets at the flight date, not a static table</h3>
+              <p>Intl.DateTimeFormat against the IANA database. DST transitions, half-hour and 45-minute zones all fall out of the same code path.</p>
+            </article>
+
+            <article class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="5" width="18" height="6" rx="2" />
+                  <rect x="3" y="13" width="11" height="6" rx="2" />
+                  <rect x="16" y="13" width="5" height="6" rx="2" />
+                </svg>
+              </span>
+              <h3>Overlap and gap windows, drawn</h3>
+              <p>Every interval that is not 24 hours becomes a coloured band on a 24-hour strip, so the risky hour is visible instead of inferred.</p>
+            </article>
+
+            <article class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+                  <circle cx="9" cy="6" r="2" fill="var(--surface)" />
+                  <circle cx="15" cy="12" r="2" fill="var(--surface)" />
+                  <circle cx="7" cy="18" r="2" fill="var(--surface)" />
+                </svg>
+              </span>
+              <h3>Three phases on one page</h3>
+              <p>Before departure, in the air, after landing. The plan is ordered the way the trip happens, not the way a spreadsheet is built.</p>
+            </article>
+
+            <article class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M2.5 16.5l19-9-6.2 12-3.4-4.6-4.6 3 1.2-4.4z" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3>An in-flight watch table</h3>
+              <p>Home clock beside destination clock for every hour of the flight, with the dose row marked so you are not doing subtraction over the Atlantic.</p>
+            </article>
+
+            <article class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M4 9.5l2-4.5h12l2 4.5" stroke-linejoin="round" />
+                  <path d="M4 9.5h16V19a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z" />
+                  <path d="M9 20v-6h6v6" />
+                </svg>
+              </span>
+              <h3>Supply maths with the formula shown</h3>
+              <p>Sensors, needles, carb treatments and insulin are calculated from trip length, then printed with the multiplication that produced them.</p>
+            </article>
+
+            <article class="feature">
+              <span class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M6 3h8l4 4v14H6z" stroke-linejoin="round" />
+                  <path d="M14 3v4h4M9 12h6M9 16h4" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Yours to keep, offline</h3>
+              <p>Print the plan, copy a plain-text summary, or export every dose as a calendar file. Nothing is uploaded, ever.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== supplies -->
+      <section class="section section--paper" id="supplies">
+        <div class="wrap exam">
+          <div class="exam__copy">
+            <p class="eyebrow">Worked example</p>
+            <h2>Twelve days away, four injections a day.</h2>
+            <p>
+              The checklist is not a generic packing list. It multiplies your routine by the length of the trip, then
+              adds the buffer that a hotel-room accident requires.
+            </p>
+            <ul class="exam__list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12.5l5 5L20 6.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Sensor count uses your own wear time — 10, 14 or 15 days — plus one spare.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12.5l5 5L20 6.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Needles are counted per injection with a 20 % buffer, then rounded to whole boxes.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12.5l5 5L20 6.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Hypo supplies are measured in treatable events, not days, with a second rescue kit above ten days.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="exam__panel">
+            <div class="exam__meta">
+              <span>Sample figures</span>
+              <span>12 days · 44 U/day</span>
+            </div>
+            <ul class="exam__rows">
+              <li class="exam__row">
+                <div><strong>Backup CGM sensors</strong><small>12 days ÷ 10-day wear = 2 worn, plus 1 spare</small></div>
+                <span class="exam__qty">3<em>sensors</em></span>
+              </li>
+              <li class="exam__row">
+                <div><strong>Pen needles</strong><small>4 injections × 12 days + 20 % = 58</small></div>
+                <span class="exam__qty">58<em>needles</em></span>
+              </li>
+              <li class="exam__row">
+                <div><strong>Glucose tablets</strong><small>About 3 low treatments × 15 g, in 4 g tablets</small></div>
+                <span class="exam__qty">40<em>tablets</em></span>
+              </li>
+              <li class="exam__row">
+                <div><strong>Rescue glucagon</strong><small>One per half of a trip longer than ten days</small></div>
+                <span class="exam__qty">2<em>kits</em></span>
+              </li>
+              <li class="exam__row">
+                <div><strong>Insulin supply</strong><small>44 U × 12 days × 1.25 = 660 U → 3 pens</small></div>
+                <span class="exam__qty">660<em>units</em></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================== safety -->
+      <section class="section" id="safety">
+        <div class="wrap">
+          <div class="safety-panel">
+            <div>
+              <p class="eyebrow">Safety</p>
+              <h2>A timing model. Not a prescription.</h2>
+              <p>
+                SokeriJet moves the clock, never the dose. It cannot see your glucose, your sensitivity, your other
+                medication or what you eat on the plane. Use it to prepare for a conversation with the clinician who
+                manages your diabetes — not to replace it.
+              </p>
+              <div class="safety-refs">
+                <span>Travel guidance referenced</span>
+                <ul>
+                  <li><a href="https://diabetes.org/advocacy/know-your-rights/air-travel-and-diabetes" target="_blank" rel="noopener noreferrer">ADA — air travel and diabetes</a></li>
+                  <li><a href="https://www.diabetes.org.uk/living-with-diabetes/life-with-diabetes/travel" target="_blank" rel="noopener noreferrer">Diabetes UK — travelling</a></li>
+                  <li><a href="https://travelhealthpro.org.uk/factsheet/4/diabetes" target="_blank" rel="noopener noreferrer">NaTHNaC — diabetes and travel</a></li>
+                </ul>
+              </div>
+            </div>
+            <ul class="safety-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 4v5.5c0 4.6-3.2 8.2-8 9.5-4.8-1.3-8-4.9-8-9.5V7z" stroke-linejoin="round" /><path d="M12 8v5M12 16.4v.6" stroke-linecap="round" /></svg>
+                <span><strong>Timing only.</strong> The plan never suggests a milligram change. Take your usual prescribed amount at the times shown.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" stroke-linecap="round" /></svg>
+                <span><strong>Two hours is the default tolerance.</strong> Shorter clock changes are left alone unless your team prefers otherwise.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M12 4v16" stroke-linecap="round" opacity=".35" /><circle cx="12" cy="12" r="3" /></svg>
+                <span><strong>Delays change the plan.</strong> If the flight moves, rebuild it from the dose you actually took.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================= faq -->
+      <section class="section section--tight" id="faq">
+        <div class="wrap faq">
+          <div class="faq__intro">
+            <p class="eyebrow">Questions</p>
+            <h2>The short answers.</h2>
+            <p>Anything the planner cannot answer belongs in a message to your diabetes team, not in a settings menu.</p>
+          </div>
+          <div class="faq__list">
+            <details open>
+              <summary>Does SokeriJet change my insulin dose?</summary>
+              <p>
+                No. It changes when the next dose is due, not how much. Overlap and gap windows are described so you know
+                which hours to watch; the amount stays exactly as prescribed.
+              </p>
+            </details>
+            <details>
+              <summary>Which insulins does the ladder suit?</summary>
+              <p>
+                It is built around a once-daily basal insulin with a roughly 24-hour profile such as glargine or
+                degludec. The step size you can choose follows the profile you select, but the right step for you is a
+                clinical decision.
+              </p>
+            </details>
+            <details>
+              <summary>Why is a two-hour shift left alone?</summary>
+              <p>
+                A shift smaller than the tolerance is usually managed by keeping your usual clock time and a 24-hour
+                interval. The planner says so explicitly rather than inventing a ladder for a rounding error.
+              </p>
+            </details>
+            <details>
+              <summary>Where do the time zones come from?</summary>
+              <p>
+                From the browser’s own IANA time zone database, through Intl.DateTimeFormat. Every offset is evaluated at
+                the instant of the flight, so daylight saving changes are included rather than assumed.
+              </p>
+            </details>
+            <details>
+              <summary>What happens if my flight is delayed?</summary>
+              <p>
+                Rebuild the plan with the new departure time and the same last dose. The anchor is the dose you actually
+                took, not the one you planned to take.
+              </p>
+            </details>
+            <details>
+              <summary>Does anything leave my browser?</summary>
+              <p>
+                No. There is no account and no analytics: the plan is calculated here in the page and never uploaded.
+                Your inputs are kept in local storage on this device only.
+              </p>
+            </details>
+            <details>
+              <summary>What about the flight home?</summary>
+              <p>
+                Every plan ends with a “Plan the return leg” button that swaps the cities and dates for you. Long trips
+                deserve a second look anyway, because the clocks may have changed while you were away.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================= cta -->
+      <section class="section section--tight">
+        <div class="wrap">
+          <div class="cta">
+            <div>
+              <h2>Plan the flight you are actually taking.</h2>
+              <p>Two cities, one duration, your usual hour. The plan is ready before the seatbelt sign goes off.</p>
+            </div>
+            <a class="btn" href="planner.html">Open the planner <span class="btn__arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__inner">
+          <div class="footer__brand">
+            <a class="brand" href="index.html">
+              <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".38" />
+                  <path d="M3.1 13.8c4.8 3.6 12.4 3 17.2-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="16.4" cy="8.2" r="2.5" fill="currentColor" />
+                </svg>
+              </span>
+              SokeriJet
+            </a>
+            <p>A deterministic time-zone planner for once-daily basal insulin, built to be reviewed with your diabetes team.</p>
+          </div>
+          <nav class="footer__nav" aria-label="Footer">
+            <a href="planner.html">Planner</a>
+            <a href="#how">How it calculates</a>
+            <a href="#supplies">Supply checklist</a>
+            <a href="#safety">Safety and limits</a>
+          </nav>
+          <p class="footer__note">
+            Not medical advice. SokeriJet does not diagnose, treat or adjust doses. In an emergency, follow your own
+            hypo protocol and contact local emergency services.
+          </p>
+        </div>
+        <div class="footer__legal">
+          <span>© 2026 SokeriJet</span>
+          <span>No cookies · No analytics · No plan uploads</span>
+        </div>
+      </div>
+    </footer>
+    <script src="assets/js/pwa.js" defer></script>
+  </body>
+</html>

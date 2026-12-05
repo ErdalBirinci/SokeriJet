@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SokeriJet — Build a basal insulin flight plan</title>
+    <meta
+      name="description"
+      content="Enter two cities, a flight duration and your usual basal injection time. SokeriJet returns an hour-by-hour ladder for before departure, in flight and after landing, plus a supply checklist."
+    />
+    <meta name="theme-color" content="#f7f4ee" />
+    <link rel="canonical" href="https://erdalbirinci.github.io/SokeriJet/planner.html" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:site_name" content="SokeriJet" />
+    <meta property="og:url" content="https://erdalbirinci.github.io/SokeriJet/planner.html" />
+    <meta property="og:title" content="SokeriJet — Build a basal insulin flight plan" />
+    <meta property="og:description" content="Two cities, one duration and your usual basal hour become an hour-by-hour ladder for before departure, in flight and after landing." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://erdalbirinci.github.io/SokeriJet/assets/img/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SokeriJet: an hour-by-hour basal insulin ladder for a flight from Istanbul to New York." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SokeriJet — Build a basal insulin flight plan" />
+    <meta name="twitter:description" content="An hour-by-hour basal insulin ladder for the days before departure, the hours in the air and the mornings after landing." />
+    <meta name="twitter:image" content="https://erdalbirinci.github.io/SokeriJet/assets/img/og.png" />
+    <meta name="twitter:image:alt" content="SokeriJet: an hour-by-hour basal insulin ladder for a flight from Istanbul to New York." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/planner.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2317140f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f7f4ee' stroke-width='1.4' opacity='.4'/%3E%3Ccircle cx='21' cy='11' r='3' fill='%23f7f4ee'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="skip" href="#plan">Skip to the plan</a>
+
+    <header class="nav">
+      <div class="wrap nav__inner">
+        <a class="brand" href="index.html" aria-label="SokeriJet home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".38" />
+              <path d="M3.1 13.8c4.8 3.6 12.4 3 17.2-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="16.4" cy="8.2" r="2.5" fill="currentColor" />
+            </svg>
+          </span>
+          SokeriJet
+        </a>
+        <nav class="nav__links" aria-label="Sections">
+          <a href="index.html#how">How it works</a>
+          <a href="index.html#inside">What is inside</a>
+          <a href="index.html#supplies">Supplies</a>
+          <a href="index.html#safety">Safety</a>
+        </nav>
+        <a class="btn btn--ghost btn--sm" href="index.html">Back to overview</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="planner-head">
+        <div class="wrap planner-head__inner">
+          <div>
+            <p class="eyebrow">Flight plan</p>
+            <h1>Set the route. SokeriJet builds the ladder.</h1>
+            <p>
+              Once-daily basal insulin, one flight, one deterministic schedule. Every offset is evaluated at the date of
+              your flight, so daylight saving is included rather than assumed.
+            </p>
+          </div>
+          <div class="planner-head__badge" aria-hidden="true">
+            <span>Engine</span>
+            <strong>Deterministic</strong>
+            <span>IANA · local only</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap planner-shell">
+        <form class="form" id="plan-form" novalidate>
+          <div class="form__head">
+            <h2>Trip details</h2>
+            <button class="form__reset" type="button" id="use-example">Reset to example</button>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>Route</legend>
+            <div class="field-grid">
+              <div class="field field--wide">
+                <label for="origin">Departure city</label>
+                <input id="origin" name="origin" type="text" list="city-options" autocomplete="off" spellcheck="false" placeholder="City, Country or airport code" aria-describedby="city-hint" />
+              </div>
+            </div>
+            <div class="swap-row">
+              <button class="swap" type="button" id="swap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l-3-3M17 20l3-3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Swap route
+              </button>
+            </div>
+            <div class="field-grid">
+              <div class="field field--wide">
+                <label for="destination">Arrival city</label>
+                <input id="destination" name="destination" type="text" list="city-options" autocomplete="off" spellcheck="false" placeholder="City, Country or airport code" aria-describedby="city-hint" />
+              </div>
+            </div>
+            <datalist id="city-options"></datalist>
+            <p class="field__hint" id="city-hint">201 cities. Search by city, country or airport code — IST, JFK, LHR.</p>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>Flight</legend>
+
+            <div class="segmented" role="radiogroup" aria-label="Which time do you know?">
+              <label>
+                <input type="radio" name="timeMode" value="departure" checked />
+                <span>I know the departure time</span>
+              </label>
+              <label>
+                <input type="radio" name="timeMode" value="arrival" />
+                <span>I know the arrival time</span>
+              </label>
+            </div>
+
+            <div class="field-grid" data-time-mode="departure">
+              <div class="field">
+                <label for="departureDate">Departure date</label>
+                <input id="departureDate" name="departureDate" type="date" />
+              </div>
+              <div class="field field--time">
+                <label for="departureTime">Local departure</label>
+                <input id="departureTime" name="departureTime" type="time" />
+              </div>
+            </div>
+
+            <div class="field-grid" data-time-mode="arrival" hidden>
+              <div class="field">
+                <label for="arrivalDate">Arrival date</label>
+                <input id="arrivalDate" name="arrivalDate" type="date" />
+              </div>
+              <div class="field field--time">
+                <label for="arrivalTime">Local arrival</label>
+                <input id="arrivalTime" name="arrivalTime" type="time" />
+              </div>
+            </div>
+
+            <div class="field-grid field-grid--spaced">
+              <div class="field">
+                <span class="field__label" id="duration-label">First leg duration</span>
+                <div class="duration" role="group" aria-labelledby="duration-label">
+                  <span data-unit="h">
+                    <input id="durationHours" name="durationHours" type="number" min="0" max="24" step="1" inputmode="numeric" aria-label="Flight hours" />
+                  </span>
+                  <span data-unit="m">
+                    <input id="durationMinutes" name="durationMinutes" type="number" min="0" max="55" step="5" inputmode="numeric" aria-label="Flight minutes" />
+                  </span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="delay">Delay already known</label>
+                <select id="delay" name="delay">
+                  <option value="0">On time</option>
+                  <option value="30">30 min late</option>
+                  <option value="60">1 h late</option>
+                  <option value="120">2 h late</option>
+                  <option value="180">3 h late</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <p class="subsection__label">Connection <span>optional</span></p>
+              <div class="field">
+                <label for="connection">Connecting city</label>
+                <input id="connection" name="connection" type="text" list="city-options" autocomplete="off" spellcheck="false" placeholder="Leave empty for a nonstop flight" aria-describedby="connection-hint" />
+                <p class="field__hint" id="connection-hint">Once a connecting city is entered, the ground time and the second leg are both required. The planner does not guess either.</p>
+              </div>
+              <div class="field-grid field-grid--spaced">
+                <div class="field">
+                  <span class="field__label" id="layover-label">Time on the ground</span>
+                  <div class="duration" role="group" aria-labelledby="layover-label">
+                    <span data-unit="h">
+                      <input id="layoverHours" name="layoverHours" type="number" min="0" max="24" step="1" inputmode="numeric" aria-label="Layover hours" />
+                    </span>
+                    <span data-unit="m">
+                      <input id="layoverMinutes" name="layoverMinutes" type="number" min="0" max="55" step="5" inputmode="numeric" aria-label="Layover minutes" />
+                    </span>
+                  </div>
+                </div>
+                <div class="field">
+                  <span class="field__label" id="leg2-label">Second leg duration</span>
+                  <div class="duration" role="group" aria-labelledby="leg2-label">
+                    <span data-unit="h">
+                      <input id="leg2Hours" name="leg2Hours" type="number" min="0" max="24" step="1" inputmode="numeric" aria-label="Second leg hours" />
+                    </span>
+                    <span data-unit="m">
+                      <input id="leg2Minutes" name="leg2Minutes" type="number" min="0" max="55" step="5" inputmode="numeric" aria-label="Second leg minutes" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>Basal insulin</legend>
+            <div class="field-grid">
+              <div class="field field--time">
+                <label for="basalTime">Usual injection time</label>
+                <input id="basalTime" name="basalTime" type="time" />
+              </div>
+              <div class="field">
+                <label for="maxShift">Max step per day</label>
+                <select id="maxShift" name="maxShift">
+                  <option value="30">30 minutes</option>
+                  <option value="45">45 minutes</option>
+                  <option value="60">60 minutes</option>
+                  <option value="90">90 minutes</option>
+                  <option value="120">120 minutes</option>
+                </select>
+              </div>
+              <div class="field field--wide">
+                <label for="insulinKey">Insulin profile</label>
+                <select id="insulinKey" name="insulinKey">
+                  <option value="glargine-u100">Insulin glargine U-100</option>
+                  <option value="glargine-u300">Insulin glargine U-300</option>
+                  <option value="degludec">Insulin degludec</option>
+                  <option value="other">Other / not listed</option>
+                </select>
+                <p class="field__hint" data-role="insulin-hint"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend>Trip &amp; supplies</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="returnDate">Return date</label>
+                <input id="returnDate" name="returnDate" type="date" />
+              </div>
+              <div class="field">
+                <label for="bolus">Bolus injections / day</label>
+                <input id="bolus" name="bolus" type="number" min="0" max="8" step="1" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="tdd">Total daily insulin (U)</label>
+                <input id="tdd" name="tdd" type="number" min="0" max="300" step="1" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="sensorDays">Sensor wear</label>
+                <select id="sensorDays" name="sensorDays">
+                  <option value="10">10 days</option>
+                  <option value="14">14 days</option>
+                  <option value="15">15 days</option>
+                </select>
+              </div>
+              <div class="field field--wide">
+                <label class="switch" for="cgm">
+                  <input id="cgm" name="cgm" type="checkbox" />
+                  <span class="switch__track" aria-hidden="true"></span>
+                  <span>I use a CGM sensor</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <button class="btn btn--primary form__submit" type="submit">Build the plan</button>
+          <p class="form__foot">Recalculates as you type. Your plan is never uploaded.</p>
+        </form>
+
+        <section class="plan" id="plan" aria-label="Your basal insulin plan">
+          <div class="plan__lead">
+            <h2>Your plan</h2>
+            <p>Times are local wall clocks · tabular figures</p>
+          </div>
+          <p class="sr-only" id="plan-status" role="status" aria-live="polite"></p>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <div id="plan-output"></div>
+          <noscript>
+            <div class="block">
+              <h3>JavaScript is required</h3>
+              <p>The plan is calculated in your browser from the IANA time zone database, so scripts must be enabled.</p>
+            </div>
+          </noscript>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__inner">
+          <div class="footer__brand">
+            <a class="brand" href="index.html">
+              <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".38" />
+                  <path d="M3.1 13.8c4.8 3.6 12.4 3 17.2-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="16.4" cy="8.2" r="2.5" fill="currentColor" />
+                </svg>
+              </span>
+              SokeriJet
+            </a>
+            <p>A timing model for once-daily basal insulin across time zones. Review it with your diabetes team before you fly.</p>
+          </div>
+          <nav class="footer__nav" aria-label="Footer">
+            <a href="index.html">Overview</a>
+            <a href="index.html#how">How it calculates</a>
+            <a href="index.html#safety">Safety and limits</a>
+            <a href="index.html#faq">FAQ</a>
+          </nav>
+          <p class="footer__note">
+            Not medical advice. The plan moves the clock, never the dose. In an emergency, follow your own hypo protocol
+            and contact local emergency services.
+          </p>
+        </div>
+        <div class="footer__legal">
+          <span>© 2026 SokeriJet</span>
+          <span>No cookies · No analytics · No plan uploads</span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/planner-ui.js"></script>
+    <script src="assets/js/pwa.js" defer></script>
+  </body>
+</html>

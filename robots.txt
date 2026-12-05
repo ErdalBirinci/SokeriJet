@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /screens/
+
+Sitemap: https://erdalbirinci.github.io/SokeriJet/sitemap.xml

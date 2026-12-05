@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f7f4ee"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#0c4f48"/>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <text x="80" y="96" fill="#6f6559" font-size="19" letter-spacing="4">TIME-ZONE BASAL PLANNER</text>
+    <text x="80" y="204" fill="#17140f" font-family="Georgia, 'Times New Roman', serif" font-size="64">Your basal dose</text>
+    <text x="80" y="276" fill="#17140f" font-family="Georgia, 'Times New Roman', serif" font-size="64">doesn&#8217;t know</text>
+    <text x="80" y="348" fill="#17140f" font-family="Georgia, 'Times New Roman', serif" font-size="64">you <tspan font-style="italic">flew</tspan>.</text>
+    <text x="80" y="418" fill="#443c33" font-size="24">An hour-by-hour ladder for the days before departure,</text>
+    <text x="80" y="452" fill="#443c33" font-size="24">the hours in the air and the mornings after landing.</text>
+    <g transform="translate(80 500)">
+      <rect width="240" height="60" rx="30" fill="#17140f"/>
+      <text x="120" y="38" fill="#f7f4ee" font-size="20" text-anchor="middle">Build a flight plan</text>
+    </g>
+    <text x="348" y="538" fill="#6f6559" font-size="17">Free · no account · nothing uploaded</text>
+  </g>
+  <g transform="translate(770 142)">
+    <rect width="350" height="356" rx="26" fill="#ffffff" stroke="#e6dfd3"/>
+    <text x="28" y="54" fill="#17140f" font-size="22" font-weight="600">Istanbul → New York</text>
+    <text x="28" y="82" fill="#6f6559" font-size="15">22:00 basal · 11 h 15 m flight</text>
+    <g transform="translate(28 110)">
+      <rect width="294" height="16" rx="4" fill="#ede7dc"/>
+      <rect x="0" y="0" width="94" height="16" rx="4" fill="#e3dccd"/>
+      <rect x="94" y="0" width="160" height="16" fill="#ccd9df"/>
+      <rect x="254" y="0" width="16" height="16" fill="#ecc78c"/>
+      <rect x="270" y="0" width="24" height="16" fill="#0c4f48"/>
+    </g>
+    <g font-size="15" fill="#443c33">
+      <text x="28" y="180">Mon 9 Mar</text><text x="182" y="180">22:00</text><text x="260" y="180" fill="#9c5f26">anchor</text>
+      <text x="28" y="220">Tue 10 Mar</text><text x="182" y="220">23:00</text><text x="260" y="220" fill="#9c5f26">+25 h</text>
+      <text x="28" y="260">Wed 11 Mar</text><text x="182" y="260">00:00</text><text x="260" y="260" fill="#9c5f26">+25 h</text>
+      <text x="28" y="300">Thu 12 Mar</text><text x="182" y="300">01:00</text><text x="260" y="300" fill="#9c5f26">+25 h</text>
+    </g>
+    <line x1="28" y1="324" x2="322" y2="324" stroke="#e6dfd3"/>
+    <text x="28" y="348" fill="#6f6559" font-size="14">7 steps × 60 min → settles at 22:00 local</text>
+  </g>
+</svg>

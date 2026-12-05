@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SokeriJet">
+  <rect width="512" height="512" rx="112" fill="#17140f"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#f7f4ee" stroke-width="10" opacity=".32"/>
+  <path d="M106 300c80 60 206 50 286-26" fill="none" stroke="#f7f4ee" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="330" cy="168" r="38" fill="#f7f4ee"/>
+</svg>
