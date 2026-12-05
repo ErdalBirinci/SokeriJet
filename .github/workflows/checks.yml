@@ -1,0 +1,74 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Pages, engine and matrix
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Syntax-check the shipped scripts and tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in assets/js/*.js sw.js tools/*.mjs tools/lib/*.mjs; do
+            node --check "$file"
+          done
+
+      - name: Pages, assets and copy
+        run: node tools/check-pages.mjs
+
+      - name: Planner engine
+        run: node tools/check-planner.mjs
+
+      - name: 201 x 201 city matrix
+        run: node tools/check-matrix.mjs
+
+  accessibility:
+    name: Accessibility in Chrome
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Audit the rendered pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          google-chrome --version || chromium --version
+
+          node tools/serve.mjs 4173 > server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+
+          for attempt in $(seq 1 50); do
+            if curl -fsS -o /dev/null http://127.0.0.1:4173/index.html; then
+              break
+            fi
+            if [ "$attempt" -eq 50 ]; then
+              echo "The local server never answered." >&2
+              cat server.log >&2
+              exit 1
+            fi
+            sleep 0.2
+          done
+
+          node tools/check-a11y.mjs
