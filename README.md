@@ -265,3 +265,10 @@ you actually took if the flight moves.
 
 Not medical advice. In an emergency, follow your own hypo protocol and contact local emergency
 services.
+
+## Regulatory status
+
+Not a certified medical device: no CE mark under Regulation (EU) 2017/745, no UKCA mark, no FDA clearance, and no clinical evaluation has been
+published. It builds a timing ladder for a once-daily basal dose across time zones. Software that supports a dosing decision is regulated as a medical device in the EU
+(MDR Annex VIII rule 11), the UK and the US, and this project has not been certified as one. The full
+position is at <https://erdalbirinci.github.io/SokeriLabs/disclaimer.html>.
