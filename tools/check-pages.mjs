@@ -11,6 +11,15 @@ const note = (ok, label, extra = '') => {
 const pages = ['index.html', 'planner.html'];
 const ui = readFileSync('assets/js/planner-ui.js', 'utf8');
 
+// The hub reads status.json for this tool's version chip; a malformed file only
+// removes the chip, so it is checked here rather than noticed later.
+try {
+  const status = JSON.parse(readFileSync('status.json', 'utf8'));
+  note(/^[0-9]+[.][0-9]+[.][0-9]+(?:[-+][0-9A-Za-z.-]+)?$/.test(status.version ?? ''), `status.json: version ${status.version}`);
+} catch (error) {
+  note(false, 'status.json: readable', error.message);
+}
+
 for (const page of pages) {
   const html = readFileSync(page, 'utf8');
   const base = dirname(resolve(page));

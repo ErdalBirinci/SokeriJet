@@ -628,7 +628,7 @@ function inflightBlock(plan) {
         <span class="flightbar__label flightbar__label--end">${plan.flight.arrivalLocal} ${esc(plan.destination.city)}</span>
       </div>
       ${plan.connection ? `<p class="flightbar__via">via ${esc(plan.connection.city.city)} · ${formatDuration(plan.connection.layoverMinutes)} on the ground · second leg ${formatDuration(plan.flight.leg2Minutes)}</p>` : ''}
-      <div class="table-wrap table-wrap--scroll">
+      <div class="table-wrap table-wrap--scroll" role="region" aria-label="Hour-by-hour clocks for the journey" tabindex="0">
         <table class="table table--compact">
           <caption class="sr-only">Hour-by-hour clocks for the journey, with the leg and any basal dose</caption>
           <thead>
