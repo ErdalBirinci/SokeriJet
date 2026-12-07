@@ -36,6 +36,9 @@ jobs:
       - name: Planner engine
         run: node tools/check-planner.mjs
 
+      - name: Dosing invariants
+        run: npm test
+
       - name: 201 x 201 city matrix
         run: node tools/check-matrix.mjs
 
