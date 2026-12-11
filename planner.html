@@ -16,14 +16,14 @@
     <meta property="og:title" content="SokeriJet — Build a basal insulin flight plan" />
     <meta property="og:description" content="Two cities, one duration and your usual basal hour become an hour-by-hour ladder for before departure, in flight and after landing." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://erdalbirinci.github.io/SokeriJet/assets/img/og.png" />
+    <meta property="og:image" content="https://erdalbirinci.github.io/SokeriJet/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="SokeriJet: an hour-by-hour basal insulin ladder for a flight from Istanbul to New York." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="SokeriJet — Build a basal insulin flight plan" />
     <meta name="twitter:description" content="An hour-by-hour basal insulin ladder for the days before departure, the hours in the air and the mornings after landing." />
-    <meta name="twitter:image" content="https://erdalbirinci.github.io/SokeriJet/assets/img/og.png" />
+    <meta name="twitter:image" content="https://erdalbirinci.github.io/SokeriJet/og.jpg" />
     <meta name="twitter:image:alt" content="SokeriJet: an hour-by-hour basal insulin ladder for a flight from Istanbul to New York." />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/img/icon-192.png" />
@@ -308,6 +308,7 @@
             <a href="index.html#how">How it calculates</a>
             <a href="index.html#safety">Safety and limits</a>
             <a href="index.html#faq">FAQ</a>
+            <a href="https://erdalbirinci.github.io/SokeriLabs/privacy.html">Privacy</a>
             <a href="https://erdalbirinci.github.io/SokeriLabs/">Sokeri Labs</a>
           </nav>
           <p class="footer__note">
@@ -325,6 +326,28 @@
       </div>
     </footer>
 
+    <a class="sokeri-family" href="https://erdalbirinci.github.io/SokeriLabs/" aria-label="Sokeri Labs home">Sokeri Labs</a>
+    <style>
+      .sokeri-family {
+        position: fixed;
+        left: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        z-index: 2147483000;
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 0 13px;
+        border-radius: 999px;
+        background: #0c4f48;
+        color: #fff;
+        font: 600 12px/1 system-ui, sans-serif;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      }
+      .sokeri-family:hover { filter: brightness(1.08); }
+      .sokeri-family:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    </style>
     <script type="module" src="assets/js/planner-ui.js"></script>
     <script src="assets/js/pwa.js" defer></script>
   </body>
