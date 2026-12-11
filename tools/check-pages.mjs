@@ -103,7 +103,7 @@ for (const page of pages) {
   const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
   note(canonical === canonicalFor[page], `${page}: canonical ${canonicalFor[page]}`);
   const ogImage = html.match(/property="og:image" content="([^"]+)"/)?.[1];
-  note(ogImage === `${SITE}/assets/img/og.png`, `${page}: og:image ${SITE}/assets/img/og.png`);
+  note(ogImage === `${SITE}/og.jpg`, `${page}: og:image ${SITE}/og.jpg`);
   note(html.includes('name="twitter:card"'), `${page}: Twitter card`);
   note(html.includes('rel="manifest" href="manifest.webmanifest"'), `${page}: manifest linked`);
 }
@@ -124,7 +124,7 @@ for (const match of worker.matchAll(/'(\.\/[^']+)'/g)) {
 }
 note(existsSync('robots.txt'), 'publishing: robots.txt exists');
 note(existsSync('sitemap.xml'), 'publishing: sitemap.xml exists');
-note(existsSync('assets/img/og.png'), 'publishing: og.png exists');
+note(existsSync('og.jpg'), 'publishing: og.jpg exists');
 const sitemap = readFileSync('sitemap.xml', 'utf8');
 note(sitemap.includes(`${SITE}/`) && sitemap.includes(canonicalFor['planner.html']), 'sitemap: both pages listed');
 note(readFileSync('robots.txt', 'utf8').includes(`Sitemap: ${SITE}/sitemap.xml`), 'robots: sitemap advertised');
