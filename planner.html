@@ -81,6 +81,9 @@
             <h2>Trip details</h2>
             <button class="form__reset" type="button" id="use-example">Reset to example</button>
           </div>
+          <p class="form__example" id="form-example" hidden>
+            Worked example: these are sample values, not your trip. Edit any field to make it yours.
+          </p>
 
           <fieldset class="fieldset">
             <legend>Route</legend>
@@ -126,6 +129,7 @@
               <div class="field">
                 <label for="departureDate">Departure date</label>
                 <input id="departureDate" name="departureDate" type="date" />
+                <p class="field__hint" data-date-preview="departureDate" hidden></p>
               </div>
               <div class="field field--time">
                 <label for="departureTime">Local departure</label>
@@ -137,6 +141,7 @@
               <div class="field">
                 <label for="arrivalDate">Arrival date</label>
                 <input id="arrivalDate" name="arrivalDate" type="date" />
+                <p class="field__hint" data-date-preview="arrivalDate" hidden></p>
               </div>
               <div class="field field--time">
                 <label for="arrivalTime">Local arrival</label>
@@ -238,6 +243,7 @@
               <div class="field">
                 <label for="returnDate">Return date</label>
                 <input id="returnDate" name="returnDate" type="date" />
+                <p class="field__hint" data-date-preview="returnDate" hidden></p>
               </div>
               <div class="field">
                 <label for="bolus">Bolus injections / day</label>
@@ -265,14 +271,24 @@
             </div>
           </fieldset>
 
-          <button class="btn btn--primary form__submit" type="submit">Build the plan</button>
-          <p class="form__foot">Recalculates as you type. Your plan is never uploaded.</p>
+          <button class="btn btn--primary form__submit" type="submit">Show my plan</button>
+          <p class="form__foot">Recalculates as you type. Show my plan jumps to the result. Nothing is uploaded.</p>
         </form>
 
         <section class="plan" id="plan" aria-label="Your basal insulin plan">
           <div class="plan__lead">
-            <h2>Your plan</h2>
+            <h2 id="plan-title">Your plan</h2>
             <p>Times are local wall clocks · tabular figures</p>
+          </div>
+          <p class="plan__example" id="plan-example" hidden>
+            <strong>Worked example.</strong> These are sample values, not your trip. Edit any field to make the plan yours.
+          </p>
+          <div class="trip-bar" id="trip-bar">
+            <div class="trip-bar__route">
+              <strong id="trip-route"></strong>
+              <span id="trip-meta"></span>
+            </div>
+            <button class="trip-bar__edit" type="button" id="edit-trip">Edit trip</button>
           </div>
           <p class="sr-only" id="plan-status" role="status" aria-live="polite"></p>
           <p class="form-error" id="form-error" role="alert" hidden></p>

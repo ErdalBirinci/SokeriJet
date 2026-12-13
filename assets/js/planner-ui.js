@@ -25,7 +25,38 @@ const formError = $('#form-error');
 
 let currentPlan = null;
 let currentChecklist = null;
+let exampleMode = false;
 let packed = new Set(readJSON(PACKED_KEY, []));
+
+function setExampleMode(value) {
+  exampleMode = value;
+  const title = $('#plan-title');
+  if (title) title.textContent = value ? 'Example plan' : 'Your plan';
+  const note = $('#plan-example');
+  if (note) note.hidden = !value;
+  const formNote = $('#form-example');
+  if (formNote) formNote.hidden = !value;
+  const section = $('#plan');
+  if (section) section.setAttribute('aria-label', value ? 'Example basal insulin plan' : 'Your basal insulin plan');
+}
+
+/** Show the date the plan will use, so a US-style field cannot surprise you. */
+function syncDatePreviews() {
+  document.querySelectorAll('[data-date-preview]').forEach((node) => {
+    const input = field(node.dataset.datePreview);
+    const value = input?.value;
+    if (!value) {
+      node.hidden = true;
+      node.textContent = '';
+      return;
+    }
+    const parsed = new Date(`${value}T12:00:00Z`);
+    node.hidden = false;
+    node.textContent = Number.isNaN(parsed.getTime())
+      ? ''
+      : `In the plan: ${formatDateKey(value, 'short')} ${parsed.getUTCFullYear()}`;
+  });
+}
 
 function readJSON(key, fallback) {
   try {
@@ -352,8 +383,19 @@ function render(state) {
 
   bindChecklist();
   bindActions();
-  writeJSON(STORAGE_KEY, state);
-  syncUrl(state);
+  // An untouched worked example is not the visitor's plan: do not save it or
+  // write it into a shareable URL, or a reload would mislabel it.
+  if (!exampleMode) {
+    writeJSON(STORAGE_KEY, state);
+    syncUrl(state);
+  }
+
+  const tripRoute = $('#trip-route');
+  const tripMeta = $('#trip-meta');
+  if (tripRoute && tripMeta) {
+    tripRoute.textContent = `${plan.origin.city} → ${plan.destination.city}`;
+    tripMeta.textContent = `${formatDateKey(plan.flight.departureKey, 'short')} · ${formatDuration(plan.flight.durationMinutes)} · ${plan.ladder.applied ? `${plan.ladder.days} day ladder` : 'no ladder'}`;
+  }
 
   const status = $('#plan-status');
   if (status) {
@@ -901,8 +943,11 @@ function init() {
 
   const linked = stateFromSearch(window.location.search);
   const stored = readJSON(STORAGE_KEY, null);
-  const state = linked || (stored && stored.origin && stored.destination ? stored : defaults());
+  const storedState = stored && stored.origin && stored.destination ? stored : null;
+  const state = linked || storedState || defaults();
   setForm(state);
+  setExampleMode(!linked && !storedState);
+  syncDatePreviews();
 
   document.querySelectorAll('input[name="timeMode"]').forEach((radio) => {
     radio.addEventListener('change', () => {
@@ -923,14 +968,19 @@ function init() {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     renderFromForm();
+    $('#plan')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   let timer = null;
   form.addEventListener('input', () => {
+    setExampleMode(false);
+    syncDatePreviews();
     clearTimeout(timer);
     timer = setTimeout(renderFromForm, 180);
   });
   form.addEventListener('change', () => {
+    setExampleMode(false);
+    syncDatePreviews();
     clearTimeout(timer);
     renderFromForm();
   });
@@ -939,12 +989,21 @@ function init() {
     const origin = field('origin').value;
     field('origin').value = field('destination').value;
     field('destination').value = origin;
+    setExampleMode(false);
     renderFromForm();
   });
 
   $('#use-example').addEventListener('click', () => {
     setForm(defaults());
+    setExampleMode(true);
+    syncDatePreviews();
     renderFromForm();
+  });
+
+  $('#edit-trip').addEventListener('click', () => {
+    const origin = field('origin');
+    origin.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    origin.focus({ preventScroll: true });
   });
 
   render(state);
