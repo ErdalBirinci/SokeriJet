@@ -495,3 +495,14 @@ button {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* The fixed family pill must not sit on the footer or the last card. */
+.footer {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 720px) {
+  .sokeri-family {
+    display: none !important;
+  }
+}
