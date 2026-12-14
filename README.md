@@ -31,6 +31,7 @@ inputs in this browser only.
 - [Project layout](#project-layout)
 - [Privacy and offline use](#privacy-and-offline-use)
 - [Accessibility](#accessibility)
+- [Sources](#sources)
 - [Limits and safety](#limits-and-safety)
 
 ## What it does
@@ -255,6 +256,20 @@ heading-level jumps, named form controls and buttons, captioned tables with scop
 resolved `aria-*` references, `rel="noopener"` on new-tab links, no positive `tabindex`, and WCAG AA
 contrast for body text. The layout is verified at 320, 768 and 1440 pixels, and motion is reduced
 when the operating system asks for it.
+
+## Sources
+
+No clinical guideline fixes the step in this ladder. The arithmetic is SokeriJet's own: the whole
+clock shift is split into whole days at a step you choose, and the plan keeps running for at least
+48 hours past landing (see [How the ladder is calculated](#how-the-ladder-is-calculated)). The one
+number this repository does not own is the once-daily basal schedule, which follows the standard
+treatment guidance:
+
+- 9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes—2026 — once-daily
+  basal insulin. *Diabetes Care* 49 (Suppl 1). 2026. <https://doi.org/10.2337/dc26-S009>
+
+Last checked against that document on 14 December 2026. An educational estimate, never a
+prescription.
 
 ## Limits and safety
 
